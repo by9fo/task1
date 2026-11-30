@@ -18,5 +18,5 @@ python -m PyInstaller --onefile --name FlaskDemo app.py
 ```
 Готовый файл появится в папке `dist` (`dist\FlaskDemo.exe`).
 
-## Что использовалось
+## Что использовать
 Python 3.13, Flask, PyInstaller, VS Code
