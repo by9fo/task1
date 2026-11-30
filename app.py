@@ -6,10 +6,9 @@ from datetime import datetime
 
 from flask import Flask, render_template_string
 
-AUTHOR = "Дунаевский Иван, ИС-293"  # впишите свои данные
+AUTHOR = "Дунаевский Иван, ИС-293"
 URL = "http://127.0.0.1:5000"
 
-# HTML лежит прямо в коде, поэтому PyInstaller не потеряет папку templates
 PAGE = """<!doctype html>
 <html lang="ru">
 <head>
@@ -45,7 +44,6 @@ app = Flask(__name__)
 
 @app.route("/")
 def index():
-    # sys.frozen есть только внутри файла, собранного PyInstaller
     frozen = getattr(sys, "frozen", False)
     return render_template_string(
         PAGE,
