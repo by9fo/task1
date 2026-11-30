@@ -3,12 +3,9 @@ import sys
 import threading
 import webbrowser
 from datetime import datetime
-
 from flask import Flask, render_template_string
-
 AUTHOR = "Дунаевский Иван, ИС-293"
 URL = "http://127.0.0.1:5000"
-
 PAGE = """<!doctype html>
 <html lang="ru">
 <head>
@@ -38,10 +35,7 @@ PAGE = """<!doctype html>
   </main>
 </body>
 </html>"""
-
 app = Flask(__name__)
-
-
 @app.route("/")
 def index():
     frozen = getattr(sys, "frozen", False)
@@ -52,8 +46,6 @@ def index():
         version=platform.python_version(),
         mode="исполняемый файл (PyInstaller)" if frozen else "скрипт app.py",
     )
-
-
 if __name__ == "__main__":
     print(f"Страница: {URL}  |  Остановить сервер: Ctrl+C")
     threading.Timer(1.0, webbrowser.open, args=[URL]).start()
